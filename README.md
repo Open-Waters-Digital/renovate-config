@@ -1,0 +1,74 @@
+# renovate-config
+
+Open Waters' organisation-wide Renovate settings. Every repository in
+`Open-Waters-Digital` extends [`default.json`](default.json), so a change here
+reaches all of them on Renovate's next run, with no release and nothing to
+copy.
+
+## Using it
+
+A repository's `renovate.json`:
+
+```json
+{
+  "extends": ["github>Open-Waters-Digital/renovate-config"]
+}
+```
+
+A repository that uses `@open-waters-digital/analytics` also extends that
+package's own rules:
+
+```json
+{
+  "extends": [
+    "github>Open-Waters-Digital/renovate-config",
+    "github>Open-Waters-Digital/analytics-contract//renovate/default"
+  ]
+}
+```
+
+Rules that concern only one repository go in that repository's `renovate.json`,
+after the `extends`. luxury-gardens' Payload group is the example.
+
+## What goes where
+
+| Setting                                                                  | Lives in                                                             | Why                                    |
+| ------------------------------------------------------------------------ | -------------------------------------------------------------------- | -------------------------------------- |
+| Schedule, grouping, `mode`, the release-age wait, GitHub Packages access | Here                                                                 | True of every repository               |
+| How one of our packages updates in its consumers                         | That package's repo, e.g. `analytics-contract/renovate/default.json` | Released with the package it describes |
+| A rule for one repository                                                | That repository's `renovate.json`                                    | Nobody else needs it                   |
+
+## What it sets, and why
+
+- **`mode: "full"`.** Mend onboarded the organisation as "Scan Only", which
+  runs Renovate silently: it scans and opens nothing. This is Mend's documented
+  override, and it applies only to repositories that extend this file.
+- **`minimumReleaseAge: "1 day"`** and **`internalChecksFilter: "strict"`.**
+  pnpm 11 refuses to install anything published in the last day
+  (`minimumReleaseAge`, 1440 minutes by default). Renovate waits as long, and
+  opens nothing until the wait has passed, so its pull requests do not fail at
+  install.
+- **One weekly group** for third-party minor and patch updates, before 7am on
+  Mondays, UK time. Majors are separate. Our own `@open-waters-digital/*`
+  packages are never in the group, because each has its own rules.
+- **GitHub Packages access**, through the organisation secret
+  `GITHUB_PACKAGES_TOKEN` in the Mend app: a classic GitHub token with
+  `read:packages` only.
+- **`platformAutomerge`**, so a pull request a preset marks for automerge is
+  merged by GitHub once its checks pass.
+
+## Changing it
+
+Every repository reads this file on every run, so a mistake breaks Renovate
+everywhere at once. The **Validate** workflow runs Renovate's config validator
+on every push and pull request. Run it locally before pushing:
+
+```sh
+npx --package renovate renovate-config-validator default.json renovate.json
+```
+
+## Access
+
+The Renovate GitHub App must have access to this repository. Every
+repository's config reads `default.json` from here, and without access
+Renovate reports a preset error on each of them.

@@ -1,0 +1,25 @@
+name: Validate
+
+# Every Open Waters repository reads default.json on each Renovate run, so a
+# broken file breaks Renovate everywhere at once. Checked before it lands.
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22.22.3"
+
+      - name: Validate the shared preset and this repository's config
+        run: npx --yes --package renovate renovate-config-validator default.json renovate.json

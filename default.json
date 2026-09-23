@@ -1,0 +1,27 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "description": "Open Waters organisation-wide Renovate settings. Every repository extends this with github>Open-Waters-Digital/renovate-config.",
+  "extends": ["config:recommended"],
+  "mode": "full",
+  "timezone": "Europe/London",
+  "schedule": ["before 7am on monday"],
+  "platformAutomerge": true,
+  "minimumReleaseAge": "1 day",
+  "internalChecksFilter": "strict",
+  "hostRules": [
+    {
+      "description": "Installs private @open-waters-digital packages. GITHUB_PACKAGES_TOKEN is an organisation secret in the Renovate app, a classic GitHub token with read:packages only.",
+      "matchHost": "npm.pkg.github.com",
+      "hostType": "npm",
+      "token": "{{ secrets.GITHUB_PACKAGES_TOKEN }}"
+    }
+  ],
+  "packageRules": [
+    {
+      "description": "Every third-party minor and patch update, grouped into one weekly pull request so repositories are not flooded. Majors stay separate, because each needs reading. Our own packages are left out: each has its own rules in its own preset.",
+      "matchPackageNames": ["!@open-waters-digital/**"],
+      "matchUpdateTypes": ["minor", "patch"],
+      "groupName": "weekly dependencies"
+    }
+  ]
+}
