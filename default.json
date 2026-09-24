@@ -24,6 +24,11 @@
       "groupName": "weekly dependencies"
     },
     {
+      "description": "Our own @open-waters-digital packages skip the one-day wait. It guards against a third party's package being hijacked; ours are published by our own release workflow, so waiting would only delay our own fixes. Each repository exempts the same scope in pnpm's minimumReleaseAgeExclude.",
+      "matchPackageNames": ["@open-waters-digital/**"],
+      "minimumReleaseAge": null
+    },
+    {
       "description": "Payload in its own pull request, never in the weekly group. An app built on Payload can have its schema changed by an update, and the deploy migrates it, so it is read and its migration checked on its own. Matches nothing in a repository without Payload.",
       "matchPackageNames": ["payload", "@payloadcms/**"],
       "groupName": "Payload",

@@ -49,6 +49,9 @@ belongs here instead.
   (`minimumReleaseAge`, 1440 minutes by default). Renovate waits as long, and
   opens nothing until the wait has passed, so its pull requests do not fail at
   install.
+  Our own `@open-waters-digital/*` packages are exempt, in Renovate and in each
+  repository's `minimumReleaseAgeExclude`: the wait guards against a third
+  party's package being hijacked, and ours come from our own release workflow.
 - **One weekly group** for third-party minor and patch updates, before 7am on
   Mondays, UK time. Majors are separate. Our own `@open-waters-digital/*`
   packages are never in the group, because each has its own rules.
