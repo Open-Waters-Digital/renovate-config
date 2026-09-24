@@ -28,6 +28,11 @@
       "matchPackageNames": ["payload", "@payloadcms/**"],
       "groupName": "Payload",
       "labels": ["payload"]
+    },
+    {
+      "description": "Every major update waits on the Dependency Dashboard until someone ticks it. Majors are where breaking changes live, so a person decides when; minor and patch updates still arrive on schedule. Compatibility itself is enforced by pnpm's strictPeerDependencies in each repository, not by per-package rules here.",
+      "matchUpdateTypes": ["major"],
+      "dependencyDashboardApproval": true
     }
   ]
 }

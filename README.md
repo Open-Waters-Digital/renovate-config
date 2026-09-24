@@ -52,6 +52,10 @@ belongs here instead.
 - **One weekly group** for third-party minor and patch updates, before 7am on
   Mondays, UK time. Majors are separate. Our own `@open-waters-digital/*`
   packages are never in the group, because each has its own rules.
+- **Majors wait for a tick.** Every major update is listed on the Dependency
+  Dashboard and opens only when someone ticks it. That is one policy for
+  Postgres, TypeScript, graphql and every future major, rather than a rule per
+  package.
 - **Payload in its own group.** Payload and `@payloadcms/*` updates get their
   own pull request in any repository that uses them, because an update can
   change the schema a deploy migrates. It comes after the weekly group, so it
@@ -61,6 +65,17 @@ belongs here instead.
   `read:packages` only.
 - **`platformAutomerge`**, so a pull request a preset marks for automerge is
   merged by GitHub once its checks pass.
+
+## Compatibility is pnpm's job
+
+Renovate looks at each dependency on its own, so it will suggest a version
+another package cannot use: graphql 17 while Payload requires graphql 16, for
+example. Each repository sets `strictPeerDependencies: true` in its
+`pnpm-workspace.yaml`, so pnpm refuses such a combination, and the pull
+request fails with the reason stated. An upstream package whose peer range is
+simply out of date gets a recorded exception under `peerDependencyRules` in
+that repository, with a note on when to remove it. Run `pnpm peers check` to
+see where a repository stands.
 
 ## Changing it
 
