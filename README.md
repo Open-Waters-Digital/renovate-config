@@ -28,7 +28,8 @@ package's own rules:
 ```
 
 Rules that concern only one repository go in that repository's `renovate.json`,
-after the `extends`. luxury-gardens' Payload group is the example.
+after the `extends`. Anything that would apply to more than one repository
+belongs here instead.
 
 ## What goes where
 
@@ -51,6 +52,10 @@ after the `extends`. luxury-gardens' Payload group is the example.
 - **One weekly group** for third-party minor and patch updates, before 7am on
   Mondays, UK time. Majors are separate. Our own `@open-waters-digital/*`
   packages are never in the group, because each has its own rules.
+- **Payload in its own group.** Payload and `@payloadcms/*` updates get their
+  own pull request in any repository that uses them, because an update can
+  change the schema a deploy migrates. It comes after the weekly group, so it
+  takes precedence, and matches nothing elsewhere.
 - **GitHub Packages access**, through the organisation secret
   `GITHUB_PACKAGES_TOKEN` in the Mend app: a classic GitHub token with
   `read:packages` only.

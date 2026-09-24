@@ -22,6 +22,12 @@
       "matchPackageNames": ["!@open-waters-digital/**"],
       "matchUpdateTypes": ["minor", "patch"],
       "groupName": "weekly dependencies"
+    },
+    {
+      "description": "Payload in its own pull request, never in the weekly group. An app built on Payload can have its schema changed by an update, and the deploy migrates it, so it is read and its migration checked on its own. Matches nothing in a repository without Payload.",
+      "matchPackageNames": ["payload", "@payloadcms/**"],
+      "groupName": "Payload",
+      "labels": ["payload"]
     }
   ]
 }
