@@ -55,6 +55,12 @@ belongs here instead.
 - **One weekly group** for third-party minor and patch updates, before 7am on
   Mondays, UK time. Majors are separate. Our own `@open-waters-digital/*`
   packages are never in the group, because each has its own rules.
+- **The lockfile is rebuilt weekly** (`lockFileMaintenance`), in the same
+  Monday slot. Renovate's security pull requests only change packages named
+  in `package.json`; a vulnerable package that one of ours pulls in is fixed
+  only when the lockfile is rebuilt. Dependabot security updates are off for
+  the organisation, so this is the only thing that does it. Where a parent's
+  range rules the fix out, add a pnpm `overrides` entry in that repository.
 - **Majors wait for a tick.** Every major update is listed on the Dependency
   Dashboard and opens only when someone ticks it. That is one policy for
   Postgres, TypeScript, graphql and every future major, rather than a rule per

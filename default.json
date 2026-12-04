@@ -8,6 +8,11 @@
   "platformAutomerge": true,
   "minimumReleaseAge": "1 day",
   "internalChecksFilter": "strict",
+  "lockFileMaintenance": {
+    "description": "Rebuilds pnpm-lock.yaml once a week, so packages our packages pull in move to the newest version their parents allow. Renovate's security pull requests only change packages named in package.json, so this is what fixes a vulnerable transitive dependency. Same Monday slot as the weekly group.",
+    "enabled": true,
+    "schedule": ["before 7am on monday"]
+  },
   "hostRules": [
     {
       "description": "Installs private @open-waters-digital packages. GITHUB_PACKAGES_TOKEN is an organisation secret in the Renovate app, a classic GitHub token with read:packages only.",
